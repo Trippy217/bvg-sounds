@@ -5,6 +5,8 @@
 html{
     scroll-behavior: smooth;
 }
+
+/* Lato font helper classes */
 .lato-thin {
   font-family: "Lato", sans-serif;
   font-weight: 100;
@@ -65,104 +67,75 @@ html{
   font-style: italic;
 }
 
-/* navbar */
+
+/* =========================
+   NAVBAR
+========================= */
+
 nav,.nav{
     height: 50px;
-    background-color: rgba(10, 22, 42, 1) ;
+    background-color: rgba(10, 22, 42, 1);
     display: flex;
     justify-content: space-around;
     align-items: center;
     gap: 20px;
     position: sticky;
     top: 0px;
-
 }
+
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    z-index: 1000;
+}
+
 ul li{
-  list-style: none;
-  display: inline-block;
-  margin-right: 15px;
-  
-}
-.navb a{
-  color:azure ;
-  text-underline-offset: 2px;
-  text-decoration-color: transparent;
-  transition: text-underline-offset 0.3s ease, text-decoration-color 0.3s ease;
-
-}
-.navb a:hover{
-    color:rgb(207, 222, 222) ;
-    text-underline-offset: 6px;
-  text-decoration-color: currentColor;
-    
-}
-.navlogo a{
-  color:azure ;
-  text-underline-offset: 2px;
-  text-decoration-color: transparent;
-  transition: text-underline-offset 0.3s ease, text-decoration-color 0.3s ease;
-
-}
-.navlogo a:hover{
-    color:rgb(207, 222, 222) ;
-    text-underline-offset: 6px;
-  text-decoration-color: currentColor;
-    
+    list-style: none;
+    display: inline-block;
+    margin-right: 15px;
 }
 
+.navlogo a,
 .nav-links a{
-  color:azure ;
-  text-underline-offset: 2px;
-  text-decoration-color: transparent;
-  transition: text-underline-offset 0.3s ease, text-decoration-color 0.3s ease;
-
+    color: azure;
+    text-underline-offset: 2px;
+    text-decoration-color: transparent;
+    transition: text-underline-offset 0.3s ease, text-decoration-color 0.3s ease;
 }
+
+.navlogo a:hover,
 .nav-links a:hover{
-    color:rgb(207, 222, 222) ;
+    color: rgb(207, 222, 222);
     text-underline-offset: 6px;
-  text-decoration-color: currentColor;
-    
+    text-decoration-color: currentColor;
 }
 
-#hero .text{
-    position: absolute;
-    top: 20%;
-    left: 25%;
-    opacity: 0.5;
-    z-index: 5;
-    font-size: 12px;
-    color: white;
-}
 .sess{
     text-decoration: none;
-    color:azure ;
+    color: azure;
     padding: 2px;
     background-color: rgb(197, 147, 20);
     border: 2px solid rgb(197, 147, 20);
 }
+
 .sess:hover{
-    background-color:rgb(181, 134, 13) ;
-}
-nav{
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 60px;     
-  z-index: 1000;
-}
-button{
-  height: 40px;
-  width: 110px;
-  border-radius: 10px;
+    background-color: rgb(181, 134, 13);
 }
 
+button{
+    height: 40px;
+    width: 110px;
+    border-radius: 10px;
+}
 
 .nav-toggle{
     display: none;
 }
 
-/* Hamburger icon */
+/* Hamburger icon (hidden on desktop, shown by the 1024px query below) */
 .hamburger{
     display: none;
     flex-direction: column;
@@ -182,7 +155,6 @@ button{
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-
 .nav-toggle:checked ~ .hamburger span:nth-child(1){
     transform: translateY(8.5px) rotate(45deg);
 }
@@ -193,148 +165,36 @@ button{
     transform: translateY(-8.5px) rotate(-45deg);
 }
 
-/* Responsive behavior */
-@media (max-width: 768px){
-    .hamburger{
-        display: flex;
-    }
 
-    .navb{
-        position: fixed;
-        top: 60px;
-        left: 0;
-        width: 100%;
-        flex-direction: column;
-        align-items: center;
-        gap: 0;
-        background-color: rgba(10, 22, 42, 1);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.4s ease;
-    }
+/* =========================
+   HERO
+========================= */
 
-    .navb li{
-        margin-right: 0;
-        width: 100%;
-        text-align: center;
-        padding: 15px 0;
-    }
- 
-    .nav-toggle:checked ~ .navb{
-        max-height: 400px; 
-    }
-}
-
-
- /* Hero Section */
- 
 #hero{
-  position: relative;
-  margin-top: 60px;  
-  height: 400px;
-  z-index: 1;
-  background: url(IMG_10.JPG.jpeg);
-  background-repeat: no-repeat;
-  background-size: cover;
+    position: relative;
+    margin-top: 60px;
+    height: 400px;
+    z-index: 1;
+    background: url(IMG_10.JPG.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
+/* One rule for every screen size: centered with translate,
+   and font-size scales smoothly with clamp(). */
 #hero .text{
-  position: absolute;
-  width: 100%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: azure;
-  text-align: center;
-  font-size: clamp(2.5rem, 0.83rem + 7.12vw, 9.375rem);
-  opacity: 0.5;
-}
-
-/* Contact Information Section */
-#contact-info{
-    padding: 40px 20px;
-    background-color: #f9f9f9;
-    margin-top: 40px;
-    width: 40%;
-}
-.social-icons{
-    display: flex;
-    gap: 14px;
-    margin-top: 12px;
-}
-
-.fab{
-    color: rgba(10, 22, 42, 1);
-    font-size: 1.5rem;
-    transition: color 0.2s ease;
-}
-
-.social-icons a:hover .fab{
-    color: rgb(197, 147, 20);
-}
-/* Contact Form */
-/* =================================
-   CONTACT SECTION
-================================= */
-
-.contact-section{
+    position: absolute;
     width: 100%;
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    gap: 40px;
-    padding: 50px 5%;
-    box-sizing: border-box;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: azure;
+    text-align: center;
+    font-size: clamp(2.5rem, 0.83rem + 7.12vw, 9.375rem);
+    opacity: 0.5;
+    z-index: 5;
 }
 
-
-/* =================================
-   CONTACT INFORMATION
-================================= */
-
-#contact-info{
-    width: 45%;
-    max-width: 550px;
-    padding: 40px;
-    background-color: #f9f9f9;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-#contact-info h2{
-    margin-bottom: 15px;
-}
-
-#contact-info p{
-    margin-bottom: 8px;
-    line-height: 1.5;
-}
-
-
-/* =================================
-   SOCIAL ICONS
-================================= */
-
-.social-icons{
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 20px;
-}
-
-.social-icons a{
-    text-decoration: none;
-}
-
-.fab{
-    color: rgba(10, 22, 42, 1);
-    font-size: 1.5rem;
-    transition: color 0.2s ease;
-}
-
-.social-icons a:hover .fab{
-    color: rgb(197, 147, 20);
-}
 
 /* =========================
    CONTACT SECTION
@@ -350,9 +210,7 @@ button{
 }
 
 
-/* =========================
-   CONTACT INFORMATION
-========================= */
+/* ----- Contact information ----- */
 
 #contact-info{
     width: 100%;
@@ -373,30 +231,40 @@ button{
 }
 
 
-/* =========================
-   SOCIAL ICONS
-========================= */
+/* ----- Social icons (shared layout) ----- */
 
 .social-icons{
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-top: 20px;
+    gap: 14px;
+    margin-top: 12px;
 }
 
 .social-icons a{
     text-decoration: none;
 }
 
-.social-icons .fab{
+/* Size and transition only. The color is set per section below,
+   so the contact page (light) and footer (navy) can't override each other. */
+.fab{
     font-size: 1.5rem;
+    transition: color 0.2s ease;
+}
+
+#contact-info .social-icons{
+    margin-top: 20px;
+}
+
+#contact-info .fab{
     color: rgba(10, 22, 42, 1);
 }
 
+#contact-info .social-icons a:hover .fab{
+    color: rgb(197, 147, 20);
+}
 
-/* =========================
-   CONTACT FORM
-========================= */
+
+/* ----- Contact form ----- */
 
 .contact-form{
     width: 100%;
@@ -407,8 +275,6 @@ button{
     color: azure;
     border-radius: 8px;
     box-sizing: border-box;
-
-    /* Remove old positioning */
     position: static;
     height: auto;
 }
@@ -456,258 +322,102 @@ button{
     cursor: pointer;
 }
 
+.contact-form .button:hover{
+    background-color: rgb(181, 134, 13);
+}
 
-/* FOOTER */
+
+/* =========================
+   FOOTER
+========================= */
+
 #footer{
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  height: auto;
-  min-height: 200px;
-  padding: 50px 40px;
-  margin-top: 200px;
-  background-color: rgba(10, 22, 42, 1);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    height: auto;
+    min-height: 200px;
+    padding: 50px 40px;
+    margin-top: 200px;
+    background-color: rgba(10, 22, 42, 1);
 }
 
 #footer section p,
 #footer section a{
-  color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 #footer .contact{
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 12px;
-  font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 12px;
+    font-size: 1.2rem;
 }
 
 .about-text{
-  text-align: justify;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
-  margin-right: 40px;
+    text-align: justify;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    margin-right: 40px;
 }
+
 #footer p{
-  margin-bottom: 10px;
-  font-size: 1rem;
-  line-height: 1.5;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 .link-grid{
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px 2px;
-  padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 2px;
+    padding: 0;
 }
 
 .link-grid li{
-  list-style: none;
+    list-style: none;
 }
 
 .link-grid a{
-  text-decoration: none;
-  transition: color 0.2s ease;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 .link-grid a:hover{
-  color: rgb(197, 147, 20);
+    color: rgb(197, 147, 20);
 }
 
-.social-icons{
-  display: flex;
-  gap: 14px;
-  margin-top: 12px;
+/* Footer icons: white on navy. The #footer prefix makes this win
+   over any other .fab or .social-icons rule in the file. */
+#footer .social-icons a .fab{
+    color: rgba(255, 255, 255, 0.85);
 }
 
-.fab{
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 1.5rem;
-  transition: color 0.2s ease;
-}
-
-.social-icons a:hover .fab{
-  color: rgb(197, 147, 20);
+#footer .social-icons a:hover .fab{
+    color: rgb(197, 147, 20);
 }
 
 
-/* COPYRIGHT SECTION */
+/* =========================
+   COPYRIGHT
+========================= */
 
 .copyright{
-background-color: rgba(10, 22, 42, 1);
-color: rgba(255, 255, 255, 0.85);
-  width: 100%;
-  text-align: center;
-  padding: 20px 0;
-}
-
-/* Large desktops / high-res monitors */
-@media (max-width: 1536px){  .about-wrapper,
-    .about-section{
-        max-width: 1100px;
-    }
-    #hero .text{
-        font-size: clamp(2.5rem, 0.83rem + 7.12vw, 9.375rem);
-    }
-}
-
-/* Standard desktops / laptops */
- @media (max-width: 1280px){
-    .about-wrapper,
-    .about-section{
-        max-width: 900px;
-    }
-    #hero .text{
-        font-size: clamp(2.5rem, 0.83rem + 7.12vw, 9.375rem);
-    }
-}
-
-/* Small laptops / tablets in landscape */
-@media (max-width: 1024px){
-  
-   .hamburger{
-        display: flex;
-    }
-
-    .nav-links{
-        position: fixed;
-        top: 60px;
-        left: 0;
-        width: 100%;
-        height: auto;
-        background-color: rgba(10, 22, 42, 1);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.4s ease;
-    }
-
-    .nav-links ul{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .nav-links li{
-        list-style: none;
-        width: 100%;
-        text-align: center;
-        padding: 15px 0;
-        ;
-    }
-
-    .nav-links a{
-        color: azure;
-        text-decoration: none;
-    }
-    .navlogo ul li a{
-        color: azure;
-        text-decoration: none;
-    }
-
-    .nav-toggle:checked ~ .nav-links{
-        max-height: 400px;
-    }
-/* Hero section */
-    #hero .text{
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0.5;
-  font-size: clamp(2.5rem, 0.83rem + 7.12vw, 9.375rem);
-}
-
-  #contact-info{
-    width: 90%;
-    margin: 20px auto;
-
-
- }
-
-/* Tablets in portrait */
-@media (max-width: 768px){
-   .hamburger{
-        display: flex;
-    }
-
-    .nav-links{
-        position: fixed;
-        top: 60px;
-        left: 0;
-        width: 100%;
-        height: auto;
-        background-color: rgba(10, 22, 42, 1);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.4s ease;
-    }
-
-    .nav-links ul{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .nav-links li{
-        list-style: none;
-        width: 100%;
-        text-align: center;
-        padding: 15px 0;
-        ;
-    }
-
-    .nav-links a{
-        color: azure;
-        text-decoration: none;
-    }
-    .navlogo ul li a{
-        color: azure;
-        text-decoration: none;
-    }
-
-    .nav-toggle:checked ~ .nav-links{
-        max-height: 400px;
-    }
-
-    /* hero */
-    #hero{
-        height: 300px;
-        width: 100%;
-    }
-    #hero .text{
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0.5;
-  font-size: clamp(2.5rem, 0.83rem + 7.12vw, 9.375rem);
-}
-#contact-info{
-    width: 90%;
-    margin: 20px auto;
-}
-.contact-form{
-    position: static;
-    width: 90%;
-    height: auto;
-    margin: 20px auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    left: auto;
-    top: auto;
-}
-.message, textarea, select, .button{
-    position: static;
+    background-color: rgba(10, 22, 42, 1);
+    color: rgba(255, 255, 255, 0.85);
     width: 100%;
+    text-align: center;
+    padding: 20px 0;
 }
 
- }
 
+/* =========================================================
+   RESPONSIVE: widest to narrowest, each block closed
+========================================================= */
 
+/* Small laptops / tablets in landscape: nav collapses to the hamburger */
+@media (max-width: 1024px){
 
-/* phones */
-
-@media (max-width: 576px){
     .hamburger{
         display: flex;
     }
@@ -735,13 +445,14 @@ color: rgba(255, 255, 255, 0.85);
         width: 100%;
         text-align: center;
         padding: 15px 0;
-        ;
+        margin-right: 0;
     }
 
     .nav-links a{
         color: azure;
         text-decoration: none;
     }
+
     .navlogo ul li a{
         color: azure;
         text-decoration: none;
@@ -751,201 +462,71 @@ color: rgba(255, 255, 255, 0.85);
         max-height: 400px;
     }
 
-    /* hero */
+    #hero .text{
+        top: 40%;
+    }
+}
+
+
+/* Tablets in portrait */
+@media (max-width: 768px){
+
     #hero{
         height: 300px;
-        width: 100%;
     }
-    #hero .text{
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0.5;
-  font-size: clamp(2.5rem, 0.83rem + 7.12vw, 9.375rem);
-}
-        #contact-info{
-    width: 100%;
-    margin: 16px auto;
-    padding: 24px 16px;
-}
-.contact-form{
-    position: static;
-    width: 100%;
-    height: auto;
-    margin: 16px auto;
-    padding: 24px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    left: auto;
-    top: auto;
-}
-.message, textarea, select, .button{
-    position: static;
-    width: 100%;
+
+    .contact-section{
+        padding: 40px 5%;
+    }
+
+    #contact-info,
+    .contact-form{
+        padding: 30px;
+    }
+
+    #footer{
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
+
+/* Phones */
+@media (max-width: 576px){
+
+    #contact-info,
+    .contact-form{
+        padding: 24px 16px;
+    }
+
+    #footer{
+        grid-template-columns: 1fr;
+        padding: 40px 24px;
+    }
+
+    .about-text{
+        margin-right: 0;
+    }
+
+    .copyright{
+        font-size: 0.8rem;
+    }
 }
-    
-    /* contact-info */
-       
 
 
-
-  /* footer */
- #footer{
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .about-text{
-    margin-right: 0;
-    height: auto;
-  }
-  .copyright{
-    font-size: 0.8rem;
-  }
-}
-
-/* small phones */
-
+/* Small phones */
 @media (max-width: 375px){
-   .hamburger{
-        display: flex;
+
+    .contact-section{
+        padding: 30px 4%;
+        gap: 20px;
     }
 
-    .nav-links{
-        position: fixed;
-        top: 60px;
-        left: 0;
-        width: 100%;
-        height: auto;
-        background-color: rgba(10, 22, 42, 1);
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.4s ease;
+    #contact-info,
+    .contact-form{
+        padding: 20px 14px;
     }
 
-    .nav-links ul{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+    .contact-form h2{
+        font-size: 1.1rem;
     }
-
-    .nav-links li{
-        list-style: none;
-        width: 100%;
-        text-align: center;
-        padding: 15px 0;
-        ;
-    }
-
-    .nav-links a{
-        color: azure;
-        text-decoration: none;
-    }
-    .navlogo ul li a{
-        color: azure;
-        text-decoration: none;
-    }
-
-    .nav-toggle:checked ~ .nav-links{
-        max-height: 400px;
-    }
-
-    /* hero */
-    #hero{
-        height: 300px;
-        width: 100%;
-    }
-    #hero .text{
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0.5;
-  font-size: clamp(2.5rem, 0.83rem + 7.12vw, 9.375rem);
-}
-
-    
-/* Contact Information Section */
-#contact-info{
-    padding: 40px 20px;
-    background-color: #f9f9f9;
-    margin-top: 40px;
-    width: 40%;
-}
-.social-icons{
-    display: flex;
-    gap: 14px;
-    margin-top: 12px;
-}
-
-.fab{
-    color: rgba(10, 22, 42, 1);
-    font-size: 1.5rem;
-    transition: color 0.2s ease;
-}
-
-.social-icons a:hover .fab{
-    color: rgb(197, 147, 20);
-}
-/* Contact Form */
-.contact-form{
-    width: 40%;
-    max-width: 600px;
-    min-height: 350px;
-    margin: 20px auto;
-    padding: 30px;
-    background-color: rgba(10, 22, 42, 1);
-    color: azure;
-    border-radius: 8px;
-    box-sizing: border-box;
-}
-
-.contact-form h2{
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.contact-form input,
-.contact-form textarea,
-.contact-form select{
-    width: 100%;
-    box-sizing: border-box;
-    border-radius: 8px;
-    padding: 12px;
-    margin-top: 6px;
-    font-family: inherit;
-}
-
-.contact-form textarea{
-    min-height: 120px;
-    resize: vertical;
-}
-
-.contact-form .button{
-    position: static;
-    width: 100%;
-    margin-top: 15px;
-    background-color: rgb(197, 147, 20);
-    border: 2px solid rgb(197, 147, 20);
-    color: azure;
-    cursor: pointer;
-}
-
-.contact-form .button:hover{
-    background-color: rgb(181, 134, 13);
-}
-
-  /* footer */
- #footer{
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .about-text{
-    margin-right: 0;
-    height: auto;
-  }
-  .copyright{
-    font-size: 0.8rem;
-  }
 }
